@@ -35,6 +35,7 @@ Invocation + implementation + context
 - [Specification](SPEC.md): 28 identified core requirements.
 - [Implemented profile](conformance/consumer-profile-v1.md): exact offline
   interface, byte rules, processing order and supported finite domain.
+- [OSuite hybrid receipt reference profile](conformance/receipt/osuite-hybrid-receipt-v1.md) and [offline vector recipes](conformance/receipt/receipt-vectors-v1.json) describe pinned, tamper-evident issuance evidence.
 - [Opt-in v1.1 contract](conformance/consumer-profile-v1.1.md): explicit startup
   configuration handling and compound-error precedence; v1 remains the default.
 - [GitHub issue-comment profile](profiles/github-issue-comment/README.md): an
