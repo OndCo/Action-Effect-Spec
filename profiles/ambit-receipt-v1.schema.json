@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ambit receipt v1",
+  "description": "The DSSE envelope. Validate its decoded payload with #/$defs/payload and a receiver trust file with #/$defs/trust. Byte encoding and cryptographic checks are defined in the profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["payloadType", "payload", "signatures"],
+  "properties": {
+    "payloadType": { "const": "application/vnd.ambit.receipt.v1+json" },
+    "payload": { "$ref": "#/$defs/base64" },
+    "signatures": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["keyid", "sig"],
+        "properties": {
+          "keyid": { "$ref": "#/$defs/sha256" },
+          "sig": { "$ref": "#/$defs/base64" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reference": { "type": "string", "minLength": 1 },
+    "optionalReference": { "type": ["string", "null"], "minLength": 1 },
+    "sha256": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+    "base64": { "type": "string", "minLength": 4, "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?(?![\\s\\S])" },
+    "algorithm": { "enum": ["Ed25519", "ML-DSA-65"] },
+    "jsonObject": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+    },
+    "jsonValue": {
+      "anyOf": [
+        { "type": "string" },
+        { "type": "boolean" },
+        { "type": "null" },
+        { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+        { "type": "array", "items": { "$ref": "#/$defs/jsonValue" } },
+        { "$ref": "#/$defs/jsonObject" }
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "issuer", "synthetic", "action", "authority", "decision", "execution_ref", "outcome", "signers"],
+      "properties": {
+        "profile": { "const": "ambit-receipt-v1" },
+        "issuer": { "$ref": "#/$defs/reference" },
+        "synthetic": { "type": "boolean" },
+        "action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "tool_path", "semantics", "semantic_fingerprint"],
+          "properties": {
+            "id": { "$ref": "#/$defs/reference" },
+            "tool_path": { "$ref": "#/$defs/reference" },
+            "semantics": { "$ref": "#/$defs/jsonObject", "type": "object", "minProperties": 1 },
+            "semantic_fingerprint": { "$ref": "#/$defs/sha256" }
+          }
+        },
+        "authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["delegation_ref", "approver_ref"],
+          "properties": {
+            "delegation_ref": { "$ref": "#/$defs/optionalReference" },
+            "approver_ref": { "$ref": "#/$defs/optionalReference" }
+          }
+        },
+        "decision": { "enum": ["allow", "deny", "require_approval"] },
+        "execution_ref": { "$ref": "#/$defs/optionalReference" },
+        "outcome": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "evidence"],
+              "properties": {
+                "status": { "const": "observed" },
+                "evidence": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["ref", "sha256"],
+                  "properties": {
+                    "ref": { "$ref": "#/$defs/reference" },
+                    "sha256": { "$ref": "#/$defs/sha256" }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["status", "reason"],
+              "properties": {
+                "status": { "const": "unknown" },
+                "reason": { "$ref": "#/$defs/reference" }
+              }
+            }
+          ]
+        },
+        "signers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["algorithm", "keyid"],
+            "properties": {
+              "algorithm": { "$ref": "#/$defs/algorithm" },
+              "keyid": { "$ref": "#/$defs/sha256" }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "outcome": { "type": "object", "properties": { "status": { "const": "observed" } } } } },
+      "then": { "properties": { "execution_ref": { "type": "string" } } }
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "bindings"],
+      "properties": {
+        "profile": { "const": "ambit-receipt-trust-v1" },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["issuer", "synthetic", "tool_paths", "keys"],
+            "properties": {
+              "issuer": { "$ref": "#/$defs/reference" },
+              "synthetic": { "type": "boolean" },
+              "tool_paths": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "$ref": "#/$defs/reference" }
+              },
+              "keys": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["algorithm", "keyid", "public_key"],
+                  "properties": {
+                    "algorithm": { "$ref": "#/$defs/algorithm" },
+                    "keyid": { "$ref": "#/$defs/sha256" },
+                    "public_key": { "$ref": "#/$defs/base64" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

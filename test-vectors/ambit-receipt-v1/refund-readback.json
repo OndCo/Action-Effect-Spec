@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "execution_ref": "execution:synthetic-refund-001",
+  "target": "refund-case-001",
+  "amount": { "value": "7300", "unit": "USD", "scale": "2" },
+  "status": "refunded"
+}

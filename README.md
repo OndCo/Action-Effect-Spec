@@ -33,6 +33,8 @@ Invocation + implementation + context
 ## Start Here
 
 - [Specification](SPEC.md): 28 identified core requirements.
+- [Ambit receipt v1 working draft](profiles/ambit-receipt-v1.md) and
+  [receipt conformance vectors](test-vectors/ambit-receipt-v1/README.md).
 - [Implemented profile](conformance/consumer-profile-v1.md): exact offline
   interface, byte rules, processing order and supported finite domain.
 - [OSuite hybrid receipt reference profile](conformance/receipt/osuite-hybrid-receipt-v1.md) and [offline vector recipes](conformance/receipt/receipt-vectors-v1.json) describe pinned, tamper-evident issuance evidence.

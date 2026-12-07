@@ -47,5 +47,8 @@ jobs:
         run: node scripts/check-coverage.mjs
       - name: Frozen GitHub candidate integrity (not conformance or authority)
         run: node scripts/verify-candidate.mjs
+      - name: Generate Ambit receipt conformance vectors
+        if: matrix.node == '24'
+        run: node test-vectors/ambit-receipt-v1/generate.mjs "$RUNNER_TEMP/ambit-receipt-v1"
       - name: Check that tests did not change tracked inputs
         run: git diff --exit-code

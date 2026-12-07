@@ -1,0 +1,20 @@
+{
+  "issuer": "synthetic-refund-issuer",
+  "synthetic": true,
+  "action": {
+    "id": "act_refund_001",
+    "tool_path": "payments.refund",
+    "semantics": {
+      "operation": "refund",
+      "target": "refund-case-001",
+      "amount": { "value": "7300", "unit": "USD", "scale": "2" },
+      "test_labels": { "2": "second", "10": "tenth", "🧾": "reçu", "\ue000": "private use" }
+    }
+  },
+  "authority": {
+    "delegation_ref": "delegation:synthetic-payments",
+    "approver_ref": "approval:synthetic-refund-001"
+  },
+  "decision": "allow",
+  "execution_ref": "execution:synthetic-refund-001"
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "cava.receipt.v1",
+  "canonical_fingerprint": "8df442fef9ee5b1ad59967edc602f60e8dada3699ae8f02e6514d0189fd5ddcd",
+  "canonical_action": {
+    "schema_version": "cava.canonical_action.v1",
+    "runtime": "sdk",
+    "adapter": "synthetic-refund",
+    "executable": null,
+    "operation": "refund",
+    "category": "payment",
+    "systems_touched": [
+      "synthetic-payments"
+    ],
+    "reversible": false,
+    "target": "refund-case-001",
+    "subject": null,
+    "metadata": {
+      "amount": {
+        "value": "7300",
+        "unit": "USD",
+        "scale": "2"
+      }
+    }
+  },
+  "profile": {
+    "schema_version": "cava.profile.v1",
+    "id": "default",
+    "mode": "open_skeleton"
+  },
+  "decision": "allow",
+  "policy_id": "synthetic-refund-policy",
+  "attestation_ref": null,
+  "receipt_hash": "59e3706ebb3ea44cc5887fcd6a39a4f65d846c068f0bf9346389739629dba1ce"
+}

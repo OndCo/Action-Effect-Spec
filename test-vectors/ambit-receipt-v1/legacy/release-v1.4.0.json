@@ -1,0 +1,55 @@
+{
+  "synthetic_example": true,
+  "action": {
+    "action_id": "act_f0176c42257bc7f4dc002f7bcfcf4d7da5d121ae63135418677f4d700f208f44",
+    "agent_id": "release-agent",
+    "action_type": "deploy",
+    "tool_name": "release.publish",
+    "version": "v1.4.0",
+    "environment": "demo-production",
+    "target_system": "demo-release-registry"
+  },
+  "policy": {
+    "effective_decision": "require_approval",
+    "matched_rules": [
+      {
+        "rule_id": "gp_8383a62106764b4b9d60d332",
+        "rule_name": "Release workflow / Require approval to publish",
+        "outcome_action": "require_approval"
+      },
+      {
+        "rule_id": "builtin:risk_allow_with_evidence",
+        "rule_name": "Risk evidence control",
+        "outcome_action": "allow_with_evidence"
+      }
+    ]
+  },
+  "approval": {
+    "actor_id": "usr_local_admin",
+    "decision": "allow",
+    "reason": "Release ticket REL-104 and version v1.4.0 reviewed.",
+    "decided_at": "2026-12-02T15:16:54.454Z",
+    "approval_scope": {
+      "kind": "single_action",
+      "action_id": "act_f0176c42257bc7f4dc002f7bcfcf4d7da5d121ae63135418677f4d700f208f44",
+      "canonical_fingerprint": "4e63f80caeaeeb0821b62028d9fd275e0c1241bcc2deaa9711a846abd35d2670",
+      "reusable": false
+    }
+  },
+  "execution": {
+    "action_id": "act_f0176c42257bc7f4dc002f7bcfcf4d7da5d121ae63135418677f4d700f208f44",
+    "canonical_fingerprint": "4e63f80caeaeeb0821b62028d9fd275e0c1241bcc2deaa9711a846abd35d2670",
+    "approval_redeemed_at": "2026-12-02T15:16:58.928Z",
+    "status": "completed",
+    "timestamp_end": "2026-12-02T15:16:58.933Z"
+  },
+  "simulated_registry_readback": {
+    "version": "v1.4.0",
+    "environment": "demo-production",
+    "registry": "demo-release-registry",
+    "state": "published"
+  },
+  "integrity": {
+    "proof_bundle_manifest_digest": "sha256:5c58163cd59db264b208cd9a4c3178d5ef60d0492f5a0d5f9c99c6d1bcde7778"
+  }
+}
