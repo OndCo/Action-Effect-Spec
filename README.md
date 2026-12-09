@@ -33,7 +33,8 @@ Invocation + implementation + context
 ## Start Here
 
 - [Specification](SPEC.md): 28 identified core requirements.
-- [Ambit receipt v1 working draft](profiles/ambit-receipt-v1.md) and
+- [Ambit receipt v1 working draft](profiles/ambit-receipt-v1.md),
+  [synthetic refund template](profiles/synthetic-refund-v1.md) and
   [receipt conformance vectors](test-vectors/ambit-receipt-v1/README.md).
 - [Implemented profile](conformance/consumer-profile-v1.md): exact offline
   interface, byte rules, processing order and supported finite domain.

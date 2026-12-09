@@ -7,7 +7,9 @@ the supplied evidence matches. Assessing the authority to act and the truth of
 an observation requires checking the underlying records.
 
 See the [JSON Schema](ambit-receipt-v1.schema.json) and the
-[conformance vectors](../test-vectors/ambit-receipt-v1/README.md).
+[conformance vectors](../test-vectors/ambit-receipt-v1/README.md). The
+[synthetic refund template](synthetic-refund-v1.md) defines the minimum refund
+claims, receiver inputs and their permitted use.
 
 ## Receipt fields
 

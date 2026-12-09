@@ -103,6 +103,7 @@ const changes = {
   amount: (payload) => { payload.action.semantics.amount.value = '7400'; },
   'action-id': (payload) => { payload.action.id = 'act_refund_002'; },
   decision: (payload) => { payload.decision = 'deny'; },
+  'approval-status': (payload) => { payload.decision = 'require_approval'; },
   'tool-path': (payload) => { payload.action.tool_path = otherTrustedPath; },
   approver: (payload) => { payload.authority.approver_ref = 'approval:other'; },
 };

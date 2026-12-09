@@ -50,5 +50,14 @@ jobs:
       - name: Generate Ambit receipt conformance vectors
         if: matrix.node == '24'
         run: node test-vectors/ambit-receipt-v1/generate.mjs "$RUNNER_TEMP/ambit-receipt-v1"
+      - name: Verify Ambit vectors with the published SDK
+        if: matrix.node == '24'
+        run: |
+          sdk_dir=$(mktemp -d "$RUNNER_TEMP/ambit-sdk.XXXXXX")
+          archive="$sdk_dir/osuite-2.23.0.tgz"
+          curl -fsS https://registry.npmjs.org/osuite/-/osuite-2.23.0.tgz -o "$archive"
+          printf '%s  %s\n' b8f61f0830a4198eb1db76b7ce7f33c64eb7331098e69d91df2b9f8685362f3c "$archive" | shasum -a 256 -c -
+          tar -xzf "$archive" -C "$sdk_dir"
+          node test-vectors/ambit-receipt-v1/check.mjs "$sdk_dir/package/cli.js" "$RUNNER_TEMP/ambit-receipt-v1"
       - name: Check that tests did not change tracked inputs
         run: git diff --exit-code
